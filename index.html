@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- displays site properly based on user's device -->
+
+  <link rel="icon" type="image/png" sizes="32x32" href="./images/favicon-32x32.png" />
+
+  <title>Frontend Mentor | Time tracking dashboard</title>
+
+  <!-- Import Rubik Google Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:ital,wght@0,300..900;1,300..900&family=Rubik:ital,wght@0,300..900;1,300..900&display=swap"
+    rel="stylesheet" />
+
+  <!-- Import custom TailwindCSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    /* Text Preset 1 */
+    @media (min-width: 768px) {
+      .text-preset-1 {
+        font-family: "Rubik", sans-serif;
+        font-weight: 300;
+        /* Light */
+        font-size: 56px;
+        line-height: 66px;
+        letter-spacing: 0px;
+      }
+    }
+
+    /* Text Preset 2 */
+    @media (min-width: 1024px) {
+      .text-preset-2 {
+        font-family: "Rubik", sans-serif;
+        font-weight: 300;
+        /* Light */
+        font-size: 40xp;
+        line-height: 47px;
+        letter-spacing: 0px;
+      }
+    }
+
+    /* Text Preset 3 */
+    .text-preset-3 {
+      font-family: "Rubik", sans-serif;
+      font-weight: 300;
+      /* Light */
+      font-size: 32px;
+      line-height: 38px;
+      letter-spacing: 0px;
+    }
+
+    /* Text Preset 4 */
+    .text-preset-4 {
+      font-family: "Rubik", sans-serif;
+      font-weight: 300;
+      /* Light */
+      font-size: 24px;
+      line-height: 28px;
+      letter-spacing: 0px;
+    }
+
+    /* Text Preset 5 Medium */
+    .text-preset-5-medium {
+      font-family: "Rubik", sans-serif;
+      font-weight: 500;
+      /* Medium */
+      font-size: 18px;
+      line-height: 21px;
+      letter-spacing: 0px;
+    }
+
+    /* Text Preset 5 Regular */
+    .text-preset-5-regular {
+      font-family: "Rubik", sans-serif;
+      font-weight: 400;
+      /* Regular */
+      font-size: 18px;
+      line-height: 21px;
+      letter-spacing: 0px;
+    }
+
+    /* Text Preset 6 */
+    .text-preset-6 {
+      font-family: "Rubik", sans-serif;
+      font-weight: 400;
+      /* Regular */
+      font-size: 15px;
+      line-height: 18px;
+      letter-spacing: 0px;
+    }
+  </style>
+</head>
+
+<body>
+  <main class="bg-[#0E1323] min-h-screen m-auto flex items-center justify-center">
+    <section
+      class="grid lg:grid-cols-4 lg:grid-rows-2 md:grid-cols-3 md:grid-rows-3 grid-cols-1 gap-8 w-full lg:max-w-[1116px] md:max-w-[612px] max-w-[327px] ">
+      <!-- Profile section -->
+      <div class="lg:row-span-2 lg:col-span-1 md:row-span-1 md:col-span-3 overflow-hidden ">
+        <!-- name -->
+        <div class=" bg-[#5747EA] flex lg:flex-col lg:gap-10 gap-6 rounded-xl lg:pr-16 lg:pb-20 pb-8 p-8 relative z-10">
+          <img src="images/image-jeremy.png"
+            class="rounded-full object-cover lg:w-[78px] lg:h-[78px] w-[64px] h-[64px] border-4 border-white drop-shadow-lg" />
+          <div class="flex flex-col justify-center gap-2 lg:gap-0">
+            <p class="text-preset-6 text-white/50">Report for</p>
+            <h1 class="lg:text-[40px] lg:leading-[47px] text-preset-4 text-white w-full h-full">
+              Jeremy Robson
+            </h1>
+          </div>
+        </div>
+
+        <!-- Time frames -->
+        <div
+          class="flex lg:flex-col justify-center text-preset-5-regular text-[#7078C9] lg:gap-[21px] gap-[50px] p-8 bg-[#1C204B] rounded-b-xl -mt-2">
+          <div id="daily" class="hover:text-white cursor-pointer">Daily</div>
+          <div id="weekly" class="hover:text-white cursor-pointer text-white">Weekly</div>
+          <div id="monthly" class="hover:text-white cursor-pointer">Monthly</div>
+        </div>
+      </div>
+
+      <!-- Work section -->
+      <div class=" col-span-1 row-span-1 rounded-xl overflow-hidden">
+        <!-- header orange -->
+        <div class="bg-[#FF8B64] flex justify-end pr-4 ">
+          <img src="images/icon-work.svg" class="-mt-2" />
+        </div>
+
+        <!-- Main content -->
+        <div class="h-full p-6 rounded-xl bg-[#1C204B] hover:bg-[#33397A] -mt-5 relative">
+          <!-- Header with title and menu -->
+          <div class="mb-6 flex items-center justify-between">
+            <h2 class="text-lg font-medium text-white">Work</h2>
+            <button class="text-white/50 transition-colors hover:text-white/80 ">
+              <img src="images/icon-ellipsis.svg" alt="">
+            </button>
+          </div>
+
+          <!-- Hours Display -->
+          <div class="flex justify-between items-center md:flex-col md:items-start">
+            <h3 class="mb-2 text-5xl font-light text-white "><span id="work-hours"></span></h3>
+            <p class="text-base text-white/60 
+            ">Last Week - <span id="work-last-week"></span></p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Play section -->
+      <div class="col-span-1 row-span-1 rounded-xl overflow-hidden">
+        <!-- header orange -->
+        <div class="bg-[#55C2E6] flex justify-end pr-4 ">
+          <img src="images/icon-play.svg" class="-mt-2" />
+        </div>
+
+        <!-- Main content -->
+        <div class="h-full p-6 rounded-xl bg-[#1C204B] hover:bg-[#33397A] -mt-5 relative">
+          <!-- Header with title and menu -->
+          <div class="mb-6 flex items-center justify-between">
+            <h2 class="text-lg font-medium text-white">Play</h2>
+            <button class="text-white/50 transition-colors hover:text-white/80 ">
+              <img src="images/icon-ellipsis.svg" alt="">
+            </button>
+          </div>
+
+          <!-- Hours Display -->
+          <div class="flex justify-between items-center md:flex-col md:items-start">
+            <h3 class="mb-2 text-5xl font-light text-white "><span id="play-hours"></span></h3>
+            <p class="text-base text-white/60 
+            ">Last Week - <span id="play-last-week"></span></p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Study section -->
+      <div class="col-span-1 row-span-1 rounded-xl overflow-hidden">
+        <!-- rose  header -->
+        <div class="bg-[#FF5E7D] flex justify-end pr-4 ">
+          <img src="images/icon-study.svg" class="-mt-2" />
+        </div>
+
+        <!-- Main content -->
+        <div class="h-full p-6 rounded-xl bg-[#1C204B] hover:bg-[#33397A] -mt-5 relative">
+          <!-- Header with title and menu -->
+          <div class="mb-6 flex items-center justify-between">
+            <h2 class="text-lg font-medium text-white">Study</h2>
+            <button class="text-white/50 transition-colors hover:text-white/80 ">
+              <img src="images/icon-ellipsis.svg" alt="">
+            </button>
+          </div>
+
+          <!-- Hours Display -->
+          <div class="flex justify-between items-center md:flex-col md:items-start">
+            <h3 class="mb-2 text-5xl font-light text-white "><span id="study-hours"></span></h3>
+            <p class="text-base text-white/60 
+            ">Last Week - <span id="study-last-week"></span></p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Exercise  section -->
+      <div class="col-span-1 row-span-1 rounded-xl overflow-hidden">
+        <!-- green orange -->
+        <div class="bg-[#4BCF82] flex justify-end pr-4 ">
+          <img src="images/icon-exercise.svg" class="" />
+        </div>
+
+        <!-- Main content -->
+        <div class="h-full p-6 rounded-xl bg-[#1C204B] hover:bg-[#33397A] -mt-3 relative">
+          <!-- Header with title and menu -->
+          <div class="mb-6 flex items-center justify-between">
+            <h2 class="text-lg font-medium text-white">Exercise</h2>
+            <button class="text-white/50 transition-colors hover:text-white/80 ">
+              <img src="images/icon-ellipsis.svg" alt="">
+            </button>
+          </div>
+
+          <!-- Hours Display -->
+          <div class="flex justify-between items-center md:flex-col md:items-start">
+            <h3 class="mb-2 text-5xl font-light text-white "><span id="exercise-hours"></span></h3>
+            <p class="text-base text-white/60 
+            ">Last Week - <span id="exercise-last-week"></span></p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Social section -->
+      <div class="col-span-1 row-span-1 rounded-xl overflow-hidden">
+        <!-- rose  header -->
+        <div class="bg-[#7335D2] flex justify-end pr-4 ">
+          <img src="images/icon-social.svg" class="-mt-4" />
+        </div>
+
+        <!-- Main content -->
+        <div class="h-full p-6 rounded-xl bg-[#1C204B] hover:bg-[#33397A] -mt-10 relative">
+          <!-- Header with title and menu -->
+          <div class="mb-6 flex items-center justify-between">
+            <h2 class="text-lg font-medium text-white">Social</h2>
+            <button class="text-white/50 transition-colors hover:text-white/80 ">
+              <img src="images/icon-ellipsis.svg" alt="">
+            </button>
+          </div>
+
+          <!-- Hours Display -->
+          <div class="flex justify-between items-center md:flex-col md:items-start">
+            <h3 class="mb-2 text-5xl font-light text-white "><span id="social-hours"></span></h3>
+            <p class="text-base text-white/60 
+            ">Last Week - <span id="social-last-week"></span></p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Self Care section -->
+      <div class="col-span-1 row-span-1 rounded-xl overflow-hidden">
+        <!-- rose  header -->
+        <div class="bg-[#F1C75B] flex justify-end pr-4 ">
+          <img src="images/icon-self-care.svg" class="-mt-2" />
+        </div>
+
+        <!-- Main content -->
+        <div class="h-full p-6 rounded-xl bg-[#1C204B] hover:bg-[#33397A] -mt-4 relative">
+          <!-- Header with title and menu -->
+          <div class="mb-6 flex items-center justify-between">
+            <h2 class="text-lg font-medium text-white">Self Care</h2>
+            <button class="text-white/50 transition-colors hover:text-white/80 ">
+              <img src="images/icon-ellipsis.svg" alt="">
+            </button>
+          </div>
+
+          <!-- Hours Display -->
+          <div class="flex justify-between items-center md:flex-col md:items-start">
+            <h3 class="mb-2 text-5xl font-light text-white "><span id="self-care-hours"></span></h3>
+            <p class="text-base text-white/60 
+            ">Last Week - <span id="self-care-last-week"></span></p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+</body>
+
+<script>
+
+  const dailyBtn = document.getElementById('daily');
+  const weeklyBtn = document.getElementById('weekly');
+  const monthlyBtn = document.getElementById('monthly');
+
+  const mapping = {
+    "Work": ["work-hours", "work-last-week"],
+    "Play": ["play-hours", "play-last-week"],
+    "Study": ["study-hours", "study-last-week"],
+    "Exercise": ["exercise-hours", "exercise-last-week"],
+    "Social": ["social-hours", "social-last-week"],
+    "Self Care": ["self-care-hours", "self-care-last-week"]
+  }
+
+  function updateDisplay(period, data) {
+    data.forEach(activity => {
+      const [currentId, previousId] = mapping[activity.title];
+      document.getElementById(currentId).textContent = activity.timeframes[period].current + "hrs";
+      document.getElementById(previousId).textContent = activity.timeframes[period].previous + "hrs";
+    })
+  }
+
+  fetch('data.json')
+    .then(res => res.json())
+    .then(data => {
+      updateDisplay('weekly', data); // Default to weekly on load
+
+      dailyBtn.addEventListener("click", () => { updateDisplay('daily', data); dailyBtn.classList.add('text-white'); weeklyBtn.classList.remove('text-white'); monthlyBtn.classList.remove('text-white'); });
+      weeklyBtn.addEventListener("click", () => { updateDisplay('weekly', data); dailyBtn.classList.remove('text-white'); weeklyBtn.classList.add('text-white'); monthlyBtn.classList.remove('text-white'); });
+      monthlyBtn.addEventListener("click", () => { updateDisplay('monthly', data); dailyBtn.classList.remove('text-white'); weeklyBtn.classList.remove('text-white'); monthlyBtn.classList.add('text-white'); });
+    })
+
+</script>
+
+</html>
